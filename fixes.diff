@@ -1,0 +1,422 @@
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/hub/rosemary/RosemarySharedData.smali fixed/smali/com/com2us/hub/rosemary/RosemarySharedData.smali
+--- orig/smali/com/com2us/hub/rosemary/RosemarySharedData.smali	2026-12-20 10:50:13.653831040 -0500
++++ fixed/smali/com/com2us/hub/rosemary/RosemarySharedData.smali	2026-12-20 10:50:14.517709638 -0500
+@@ -100,15 +100,15 @@
+ 
+     iput-object v0, p0, Lcom/com2us/hub/rosemary/RosemarySharedData;->apiCountryCode:Ljava/lang/String;
+ 
+-    const-string v0, "http://com2ushub.com2us.net/hub"
++    const-string v0, "http://10.0.2.2:8080/hub"
+ 
+     iput-object v0, p0, Lcom/com2us/hub/rosemary/RosemarySharedData;->d:Ljava/lang/String;
+ 
+-    const-string v0, "http://com2ushub.com2us.net/hubext_dm"
++    const-string v0, "http://10.0.2.2:8080/hubext_dm"
+ 
+     iput-object v0, p0, Lcom/com2us/hub/rosemary/RosemarySharedData;->e:Ljava/lang/String;
+ 
+-    const-string v0, "http://hubmsg.com2us.com/hub"
++    const-string v0, "http://10.0.2.2:8080/hub"
+ 
+     iput-object v0, p0, Lcom/com2us/hub/rosemary/RosemarySharedData;->f:Ljava/lang/String;
+ 
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/hub/rosemary/RosemaryWSAccount.smali fixed/smali/com/com2us/hub/rosemary/RosemaryWSAccount.smali
+--- orig/smali/com/com2us/hub/rosemary/RosemaryWSAccount.smali	2026-12-20 10:50:13.658917035 -0500
++++ fixed/smali/com/com2us/hub/rosemary/RosemaryWSAccount.smali	2026-12-20 10:50:14.523930290 -0500
+@@ -2115,7 +2115,7 @@
+ 
+     const-string v1, "http://"
+ 
+-    const-string v3, "https://"
++    const-string v3, "http://"
+ 
+     invoke-virtual {v0, v1, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+ 
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/hub/rosemary/RosemaryWSAuth.smali fixed/smali/com/com2us/hub/rosemary/RosemaryWSAuth.smali
+--- orig/smali/com/com2us/hub/rosemary/RosemaryWSAuth.smali	2026-12-20 10:50:13.670443545 -0500
++++ fixed/smali/com/com2us/hub/rosemary/RosemaryWSAuth.smali	2026-12-20 10:50:14.530314731 -0500
+@@ -2799,7 +2799,7 @@
+ 
+     const-string v1, "http://"
+ 
+-    const-string v2, "https://"
++    const-string v2, "http://"
+ 
+     invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+ 
+@@ -3843,7 +3843,7 @@
+ 
+     const-string v1, "http://"
+ 
+-    const-string v3, "https://"
++    const-string v3, "http://"
+ 
+     invoke-virtual {v0, v1, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+ 
+@@ -4492,7 +4492,7 @@
+ 
+     const-string v1, "http://"
+ 
+-    const-string v2, "https://"
++    const-string v2, "http://"
+ 
+     invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+ 
+@@ -7637,7 +7637,7 @@
+ 
+     const-string v1, "http://"
+ 
+-    const-string v3, "https://"
++    const-string v3, "http://"
+ 
+     invoke-virtual {v0, v1, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+ 
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/module/inapp/DefaultBilling.smali fixed/smali/com/com2us/module/inapp/DefaultBilling.smali
+--- orig/smali/com/com2us/module/inapp/DefaultBilling.smali	2026-12-20 10:50:13.688628632 -0500
++++ fixed/smali/com/com2us/module/inapp/DefaultBilling.smali	2026-12-20 10:50:14.553736210 -0500
+@@ -158,6 +158,10 @@
+     .locals 3
+     .param p0, "msg"    # Ljava/lang/String;
+ 
++    const-string v0, "TDBILL"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
+     .prologue
+     .line 503
+     new-instance v0, Ljava/lang/StringBuffer;
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling$8$2.smali fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling$8$2.smali
+--- orig/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling$8$2.smali	2026-12-20 10:50:13.692710216 -0500
++++ fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling$8$2.smali	2026-12-20 10:50:14.558331317 -0500
+@@ -56,6 +56,8 @@
+ 
+     move-result v0
+ 
++    const/4 v0, 0x1
++
+     if-nez v0, :cond_2
+ 
+     .line 122
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling.smali fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling.smali
+--- orig/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling.smali	2026-12-20 10:50:13.697833926 -0500
++++ fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayBilling.smali	2026-12-20 10:50:14.563358698 -0500
+@@ -1517,6 +1517,10 @@
+     .param p1, "purchase"    # Lcom/com2us/module/inapp/googleplay/Purchase;
+     .param p2, "uid"    # Ljava/lang/String;
+ 
++    const/4 v0, 0x0
++
++    return v0
++
+     .prologue
+     .line 1133
+     new-instance v0, Ljava/util/ArrayList;
+@@ -2073,6 +2077,12 @@
+     .param p3, "_uid"    # Ljava/lang/String;
+     .param p4, "_addtionalInfo"    # Ljava/lang/String;
+ 
++    move-object/from16 v1, p0
++
++    const/4 v0, 0x1
++
++    iput-boolean v0, v1, Lcom/com2us/module/inapp/googleplay/GooglePlayBilling;->isSuccessInitialize:Z
++
+     .prologue
+     .line 284
+     const-string v1, "BuyItem"
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/module/inapp/googleplay/GooglePlayHelper.smali fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayHelper.smali
+--- orig/smali/com/com2us/module/inapp/googleplay/GooglePlayHelper.smali	2026-12-20 10:50:13.699165553 -0500
++++ fixed/smali/com/com2us/module/inapp/googleplay/GooglePlayHelper.smali	2026-12-20 10:50:14.563759043 -0500
+@@ -183,6 +183,96 @@
+     return-void
+ .end method
+ 
++.method private fakePurchase(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnIabPurchaseFinishedListener;Ljava/lang/String;)V
++    .locals 8
++
++    :try_start_0
++    new-instance v0, Lorg/json/JSONObject;
++
++    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v1
++
++    const-string v3, "orderId"
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    const-string v5, "GPA.local-"
++
++    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++
++    const-string v3, "packageName"
++
++    const-string v4, "com.com2us.towerdefense.normal.freefull.google.global.android.common"
++
++    invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++
++    const-string v3, "productId"
++
++    invoke-virtual {v0, v3, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++
++    const-string v3, "purchaseTime"
++
++    invoke-virtual {v0, v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
++
++    const-string v3, "purchaseState"
++
++    const/4 v4, 0x0
++
++    invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
++
++    const-string v3, "developerPayload"
++
++    invoke-virtual {v0, v3, p6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++
++    const-string v3, "purchaseToken"
++
++    const-string v4, "local-token"
++
++    invoke-virtual {v0, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
++
++    new-instance v3, Lcom/com2us/module/inapp/googleplay/Purchase;
++
++    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
++
++    move-result-object v4
++
++    const-string v5, "local"
++
++    invoke-direct {v3, p3, v4, v5}, Lcom/com2us/module/inapp/googleplay/Purchase;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++
++    new-instance v4, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;
++
++    const/4 v5, 0x0
++
++    const-string v6, "Success"
++
++    invoke-direct {v4, v5, v6}, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;-><init>(ILjava/lang/String;)V
++
++    invoke-interface {p5, v4, v3}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnIabPurchaseFinishedListener;->onIabPurchaseFinished(Lcom/com2us/module/inapp/googleplay/GooglePlayResult;Lcom/com2us/module/inapp/googleplay/Purchase;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
++
++    return-void
++.end method
++
+ .method public static getResponseDesc(I)Ljava/lang/String;
+     .locals 5
+     .param p0, "code"    # I
+@@ -669,10 +759,22 @@
+ .end method
+ 
+ .method public consumeAsync(Lcom/com2us/module/inapp/googleplay/Purchase;Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnConsumeFinishedListener;)V
+-    .locals 2
++    .locals 4
+     .param p1, "purchase"    # Lcom/com2us/module/inapp/googleplay/Purchase;
+     .param p2, "listener"    # Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnConsumeFinishedListener;
+ 
++    new-instance v1, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;
++
++    const/4 v2, 0x0
++
++    const-string v3, "OK"
++
++    invoke-direct {v1, v2, v3}, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;-><init>(ILjava/lang/String;)V
++
++    invoke-interface {p2, p1, v1}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnConsumeFinishedListener;->onConsumeFinished(Lcom/com2us/module/inapp/googleplay/Purchase;Lcom/com2us/module/inapp/googleplay/GooglePlayResult;)V
++
++    return-void
++
+     .prologue
+     .line 740
+     invoke-direct {p0}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper;->checkNotDisposed()V
+@@ -1780,6 +1882,10 @@
+     .param p5, "listener"    # Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnIabPurchaseFinishedListener;
+     .param p6, "extraData"    # Ljava/lang/String;
+ 
++    invoke-direct/range {p0 .. p6}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper;->fakePurchase(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ILcom/com2us/module/inapp/googleplay/GooglePlayHelper$OnIabPurchaseFinishedListener;Ljava/lang/String;)V
++
++    return-void
++
+     .prologue
+     .line 379
+     invoke-direct {p0}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper;->checkNotDisposed()V
+@@ -2560,9 +2666,27 @@
+ .end method
+ 
+ .method public queryInventoryAsync(Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;)V
+-    .locals 2
++    .locals 4
+     .param p1, "listener"    # Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;
+ 
++    move-object/from16 v0, p1
++
++    new-instance v1, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;
++
++    const/4 v2, 0x0
++
++    const-string v3, "OK"
++
++    invoke-direct {v1, v2, v3}, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;-><init>(ILjava/lang/String;)V
++
++    new-instance v2, Lcom/com2us/module/inapp/googleplay/Inventory;
++
++    invoke-direct {v2}, Lcom/com2us/module/inapp/googleplay/Inventory;-><init>()V
++
++    invoke-interface {v0, v1, v2}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;->onQueryInventoryFinished(Lcom/com2us/module/inapp/googleplay/GooglePlayResult;Lcom/com2us/module/inapp/googleplay/Inventory;)V
++
++    return-void
++
+     .prologue
+     .line 654
+     const/4 v0, 0x1
+@@ -2576,10 +2700,28 @@
+ .end method
+ 
+ .method public queryInventoryAsync(ZLcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;)V
+-    .locals 1
++    .locals 4
+     .param p1, "querySkuDetails"    # Z
+     .param p2, "listener"    # Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;
+ 
++    move-object/from16 v0, p2
++
++    new-instance v1, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;
++
++    const/4 v2, 0x0
++
++    const-string v3, "OK"
++
++    invoke-direct {v1, v2, v3}, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;-><init>(ILjava/lang/String;)V
++
++    new-instance v2, Lcom/com2us/module/inapp/googleplay/Inventory;
++
++    invoke-direct {v2}, Lcom/com2us/module/inapp/googleplay/Inventory;-><init>()V
++
++    invoke-interface {v0, v1, v2}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;->onQueryInventoryFinished(Lcom/com2us/module/inapp/googleplay/GooglePlayResult;Lcom/com2us/module/inapp/googleplay/Inventory;)V
++
++    return-void
++
+     .prologue
+     .line 658
+     const/4 v0, 0x0
+@@ -2606,6 +2748,24 @@
+         }
+     .end annotation
+ 
++    move-object/from16 v0, p3
++
++    new-instance v1, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;
++
++    const/4 v2, 0x0
++
++    const-string v3, "OK"
++
++    invoke-direct {v1, v2, v3}, Lcom/com2us/module/inapp/googleplay/GooglePlayResult;-><init>(ILjava/lang/String;)V
++
++    new-instance v2, Lcom/com2us/module/inapp/googleplay/Inventory;
++
++    invoke-direct {v2}, Lcom/com2us/module/inapp/googleplay/Inventory;-><init>()V
++
++    invoke-interface {v0, v1, v2}, Lcom/com2us/module/inapp/googleplay/GooglePlayHelper$QueryInventoryFinishedListener;->onQueryInventoryFinished(Lcom/com2us/module/inapp/googleplay/GooglePlayResult;Lcom/com2us/module/inapp/googleplay/Inventory;)V
++
++    return-void
++
+     .prologue
+     .line 623
+     .local p2, "moreSkus":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/towerdefense/MainActivity.smali fixed/smali/com/com2us/towerdefense/MainActivity.smali
+--- orig/smali/com/com2us/towerdefense/MainActivity.smali	2026-12-20 10:50:13.739231424 -0500
++++ fixed/smali/com/com2us/towerdefense/MainActivity.smali	2026-12-20 10:50:14.605712252 -0500
+@@ -2790,6 +2790,8 @@
+ 
+     iget-object v12, v0, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
+ 
++    const-string v12, "/data/local/tmp/td.apk"
++
+     invoke-virtual {v11, v12}, Lcom/com2us/wrapper/WrapperData;->setApkFilePath(Ljava/lang/String;)V
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+diff -ruN -x original -x apktool.yml -x assets -x lib -x res -x unknown -x AndroidManifest.xml -x resources.arsc orig/smali/com/com2us/wrapper/WrapperJinterface.smali fixed/smali/com/com2us/wrapper/WrapperJinterface.smali
+--- orig/smali/com/com2us/wrapper/WrapperJinterface.smali	2026-12-20 10:50:13.752524477 -0500
++++ fixed/smali/com/com2us/wrapper/WrapperJinterface.smali	2026-12-20 10:50:14.623931823 -0500
+@@ -2155,6 +2155,10 @@
+     .param p1, "value"    # [I
+     .param p2, "closeFDdirectly"    # Z
+ 
++    const-string v0, "tdfile"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++
+     .prologue
+     .line 912
+     const-wide/16 v4, 0x0
+@@ -2278,6 +2282,8 @@
+     :catch_0
+     move-exception v0
+ 
++    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
++
+     .line 931
+     .local v0, "e":Ljava/lang/Exception;
+     const-wide/16 v2, -0x1
+@@ -2303,38 +2309,11 @@
+ .end method
+ 
+ .method public static GetFreeMemory()I
+-    .locals 4
+-
+-    .prologue
+-    .line 617
+-    sget-object v2, Lcom/com2us/wrapper/WrapperJinterface;->activity:Lcom/com2us/wrapper/WrapperActivity;
+-
+-    .line 618
+-    const-string v3, "activity"
+-
+-    invoke-virtual {v2, v3}, Lcom/com2us/wrapper/WrapperActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    .line 617
+-    check-cast v0, Landroid/app/ActivityManager;
+-
+-    .line 619
+-    .local v0, "activityManager":Landroid/app/ActivityManager;
+-    new-instance v1, Landroid/app/ActivityManager$MemoryInfo;
+-
+-    invoke-direct {v1}, Landroid/app/ActivityManager$MemoryInfo;-><init>()V
+-
+-    .line 620
+-    .local v1, "mi":Landroid/app/ActivityManager$MemoryInfo;
+-    invoke-virtual {v0, v1}, Landroid/app/ActivityManager;->getMemoryInfo(Landroid/app/ActivityManager$MemoryInfo;)V
+-
+-    .line 621
+-    iget-wide v2, v1, Landroid/app/ActivityManager$MemoryInfo;->availMem:J
++    .locals 1
+ 
+-    long-to-int v2, v2
++    const/high16 v0, 0x20000000
+ 
+-    return v2
++    return v0
+ .end method
+ 
+ .method public static GetGyroArray()[F
